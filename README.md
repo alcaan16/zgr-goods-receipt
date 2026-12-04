@@ -180,10 +180,10 @@ unidades de medida.
 
 ## Autor
 
-**Ángel Alférez Castro** — SAP Developer (ABAP Cloud · BTP/CAP)
+**Ángel Alférez Castro**, SAP ABAP Developer (ABAP Cloud · BTP · CAP · Integration Suite)
 
-SAP Certified Associate: Back-End Developer ABAP Cloud (C_ABAPD) · Backend Developer SAP Cloud
-Application Programming Model (C_CPE) · Integration Developer (C_CPI)
+Cinco certificaciones SAP en 2026: C_ABAPD (ABAP Cloud), C_CPE (CAP), C_CPI (Integration Suite),
+C_FIORD (Fiori) y C_JSD (Joule Studio).
 
 Ocho años en logística y supply chain en industria cárnica antes de dedicarme al desarrollo SAP.
 Este proyecto es la intersección de ambas cosas.

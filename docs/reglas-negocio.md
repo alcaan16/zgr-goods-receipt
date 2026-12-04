@@ -62,7 +62,7 @@ la posición. Si no cuadra, hay mercancía sin asignar a ningún lote.
 | `calculateBatchCode` | on modify, create de lote | `AAAAMMDD` + secuencial del día |
 | `calculateExpiryDate` | on modify, create/update de fecha de producción | `ProductionDate + ShelfLifeDays` |
 | `calculateDeviation` | on modify, create/update de cantidades | Desviación en unidades, en kg y en % |
-| `calculateHeaderTotals` | on modify sobre posición y lote | Totales de cabecera en las dos unidades |
+| `calculateHeaderTotals` | on save, create/update de posición | Totales de cabecera en las dos unidades |
 
 Ninguno de estos campos se teclea. Un campo calculado que además es editable es un campo que va a
 estar mal tarde o temprano.
