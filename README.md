@@ -1,4 +1,4 @@
-#### Parte de un portfolio de tres proyectos sobre el mismo hilo funcional — recepción → lote → FEFO → alerta de caducidad. Ver el conjunto en [alcaan16.es](https://alcaan16.es/)
+#### Parte de un portfolio de tres proyectos sobre el mismo hilo funcional: recepción → lote → FEFO → alerta de caducidad. Ver el conjunto en [alcaan16.es](https://alcaan16.es/)
 ---
 
 # Entrada de mercancía con gestión de lote y doble unidad de medida
@@ -16,13 +16,13 @@ motivo.
 
 En una planta de producto fresco, una recepción no se cierra contando bultos.
 
-Cada palet entra con **dos cantidades a la vez** —unidades y kilos— porque cada pieza pesa distinto,
+Cada palet entra con **dos cantidades a la vez** (unidades y kilos) porque cada pieza pesa distinto,
 y ninguna se puede deducir de la otra: 500 pollos pueden ser 550 kg o 950 kg. A eso se suma que la
 mercancía llega con un lote de proveedor que hay que enlazar con el lote interno de fábrica, y con
 una fecha de caducidad que decide el orden en que ese producto saldrá después.
 
 Cuando el peso de la báscula no cuadra con el del albarán, alguien tiene que decidir en el muelle si
-eso es una merma asumible, un error de conteo o un problema con el proveedor — y dejarlo registrado
+eso es una merma asumible, un error de conteo o un problema con el proveedor, y dejarlo registrado
 con un motivo, porque de ahí salen las reclamaciones.
 
 Este proyecto modela ese proceso. Es el que llevé durante ocho años en recepción: unos 30.000 kg y
@@ -86,7 +86,7 @@ como de doble unidad, el peso es obligatorio.
 ### Cuadre de lotes con la posición
 
 La suma de las cantidades de los lotes tiene que coincidir con la de la posición, en las dos
-magnitudes. Si no cuadra, hay mercancía sin asignar a ningún lote — y eso rompe la trazabilidad.
+magnitudes. Si no cuadra, hay mercancía sin asignar a ningún lote, y eso rompe la trazabilidad.
 
 ![Validación de cuadre de lotes](docs/img/04-validacion-lotes.png)
 
@@ -119,7 +119,7 @@ sin base de datos, sin business object, sin framework.
 | `ZCL_GR_WEIGHT_CHECK` | Plausibilidad del peso medio por pieza |
 
 Estas clases sobrevivieron sin una sola línea de cambio a dos refactorizaciones del modelo de datos
-—el cambio de tipos de unidad y el de autorizaciones—, que es exactamente la razón de haberlas
+(el cambio de tipos de unidad y el de autorizaciones), que es exactamente la razón de haberlas
 mantenido fuera del framework.
 
 ![ABAP Unit](docs/img/08-abap-unit.png)

@@ -24,7 +24,7 @@ draft existe.
 ### Árbol de composición de tres niveles
 
 Cabecera → Posición → Lote. Podría haberse hecho con dos, metiendo el lote como campos de la
-posición, pero entonces una misma posición no podría tener dos lotes con caducidades distintas — y
+posición, pero entonces una misma posición no podría tener dos lotes con caducidades distintas, y
 en una descarga real eso es lo normal, no la excepción.
 
 ### Clave de la raíz en la entidad nieta
@@ -41,7 +41,7 @@ referencia de SAP.
 
 `ZUI_GR_RECEIPT_O4` para consumo de interfaz y `ZAPI_GR_RECEIPT_O4` para consumo de integración.
 Separar ambos desde el principio evita que las anotaciones de UI acaben condicionando el contrato de
-la API — que es exactamente el problema que aparece cuando este business object tenga que hablar con
+la API, que es exactamente el problema que aparece cuando este business object tenga que hablar con
 un iFlow.
 
 ### Anotaciones de UI en metadata extension
@@ -56,8 +56,8 @@ permite cambiar la UI sin tocar el modelo.
 ### Tipos built-in en las tablas, semántica en las CDS
 
 Las tablas usan tipos incorporados (`abap.dec`, `abap.char`, `abap.dats`) en vez de una capa de
-dominios y elementos de datos propios. La semántica de consumo —etiquetas, ayudas de búsqueda,
-textos— vive en las CDS view entities, que es donde el modelo de consumo se define en ABAP Cloud.
+dominios y elementos de datos propios. La semántica de consumo (etiquetas, ayudas de búsqueda,
+textos) vive en las CDS view entities, que es donde el modelo de consumo se define en ABAP Cloud.
 
 *Contrapartida asumida:* menos reutilización de etiquetas a nivel de diccionario. En un proyecto de
 este tamaño compensa; en uno grande, no necesariamente.
@@ -70,7 +70,7 @@ Los campos de unidad son `abap.char(3)` y los de cantidad `abap.dec(13,3)`, en l
 El ABAP Environment utilizado no dispone de configuración de unidades de medida. El comportamiento
 observado es asimétrico y conviene dejarlo escrito: la **base de datos persiste cualquier valor sin
 protestar**, pero la **capa de conversión de OData rechaza la unidad al leer**, con el mensaje
-`No configuration for unit of measure`. El resultado es una escritura que entra a medias — el
+`No configuration for unit of measure`. El resultado es una escritura que entra a medias: el
 registro se guarda y la respuesta falla.
 
 El cambio arrastra a las cantidades porque DDIC exige que un campo `QUAN` tenga un campo `UNIT` como
@@ -82,7 +82,7 @@ conversión asociada.
 
 **Lo que no se ve afectado:** el modelo de doble unidad. Siguen siendo dos magnitudes independientes
 con su unidad al lado, y las reglas de negocio operan sobre los valores numéricos. Las cuatro clases
-de lógica y sus 32 tests no requirieron ni una línea de cambio — que es precisamente la ventaja de
+de lógica y sus 32 tests no requirieron ni una línea de cambio, que es precisamente la ventaja de
 haberlas mantenido fuera del framework.
 
 **Lo que sí se pierde:** formateo automático de la cantidad junto a su unidad en Fiori, control de
@@ -101,7 +101,7 @@ No está admitida en view entities en el release de este entorno: el activador l
 las vistas de reutilización como en las del árbol de composición y en las proyecciones.
 
 No era una carencia del modelo. La anotación que sostenía el enlace cantidad↔unidad era
-`@Semantics.quantity.unitOfMeasure`, y la rechazada solo marcaba el campo de unidad como tal —
+`@Semantics.quantity.unitOfMeasure`, y la rechazada solo marcaba el campo de unidad como tal:
 información redundante cuando el enlace ya existe. Con el cambio a `char`/`dec` descrito arriba,
 ambas dejaron de aplicar.
 
@@ -117,8 +117,8 @@ necesitan.
 
 ### Fuera de la clase de comportamiento
 
-Cuatro clases sin dependencias —`ZCL_GR_BATCH_CODE`, `ZCL_GR_SHELF_LIFE`, `ZCL_GR_DEVIATION`,
-`ZCL_GR_WEIGHT_CHECK`— con 32 tests de ABAP Unit. La clase de comportamiento lee, delega y traduce a
+Cuatro clases sin dependencias (`ZCL_GR_BATCH_CODE`, `ZCL_GR_SHELF_LIFE`, `ZCL_GR_DEVIATION`,
+`ZCL_GR_WEIGHT_CHECK`) con 32 tests de ABAP Unit. La clase de comportamiento lee, delega y traduce a
 mensajes.
 
 El motivo es práctico: si el cálculo de vida útil vive dentro de un método `validate...`, probarlo
@@ -132,7 +132,7 @@ instanciar.
 
 Por debajo de ese porcentaje la diferencia se trata como merma normal de transporte, no como
 desviación. Marcar como incidencia una merma de 1,8 kg sobre 750 generaría alertas que nadie
-atendería — y una alerta que nadie atiende es peor que no tenerla.
+atendería, y una alerta que nadie atiende es peor que no tenerla.
 
 ### El código de lote usa la fecha de la cabecera
 
