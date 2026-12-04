@@ -7,19 +7,19 @@ decorativa.
 
 ## Validations
 
-### `validateSupplier` — Proveedor existe y está activo
+### `validateSupplier`: Proveedor existe y está activo
 Trivial pero necesaria: un proveedor dado de baja no puede aparecer en una entrada nueva.
 
-### `validateMaterial` — Material existe
+### `validateMaterial`: Material existe
 Ídem.
 
-### `validateQuantities` — Cantidad positiva y peso obligatorio en doble unidad
+### `validateQuantities`: Cantidad positiva y peso obligatorio en doble unidad
 Si `IsCatchWeight` está marcado, el peso es obligatorio y mayor que cero. En un material de peso
 variable, registrar solo unidades no dice nada: 500 pollos pueden ser 550 kg o 950 kg.
 
 **Este es el escenario que SAP cubre con Catch Weight Management.**
 
-### `validateWeightPlausibility` — Peso medio por pieza dentro de rango
+### `validateWeightPlausibility`: Peso medio por pieza dentro de rango
 ```
 peso_medio = WeightReceived / QtyReceived
 si peso_medio < WeightPerUnitMin  o  peso_medio > WeightPerUnitMax  →  error
@@ -30,9 +30,9 @@ de conteo, y registrarlo contamina el stock y la trazabilidad.
 
 Se detecta en el momento de la entrada o no se detecta nunca.
 
-### `validateExpiryDate` — Caducidad válida y vida útil restante suficiente
+### `validateExpiryDate`: Caducidad válida y vida útil restante suficiente
 Dos comprobaciones:
-1. `ExpiryDate > ReceiptDate` — obvio.
+1. `ExpiryDate > ReceiptDate`: obvio.
 2. Vida útil restante ≥ el mínimo pactado con el proveedor:
 ```
 dias_restantes  = ExpiryDate - ReceiptDate
@@ -42,11 +42,11 @@ si dias_restantes < dias_requeridos  →  error
 Un producto con 8 días de vida útil que llega con 2 no sirve: para cuando pase por producción y
 llegue al cliente, está caducado. Es una condición de compra, y aquí se comprueba sola.
 
-### `validateSupplierBatch` — Lote de proveedor obligatorio si el material lo requiere
+### `validateSupplierBatch`: Lote de proveedor obligatorio si el material lo requiere
 Si `IsBatchManaged`, sin lote de proveedor no hay entrada. Es el extremo de la cadena de
 trazabilidad: sin él, una retirada de producto no se puede acotar y hay que retirar todo.
 
-### `validateBatchQuantities` — Los lotes cuadran con la posición
+### `validateBatchQuantities`: Los lotes cuadran con la posición
 La suma de `QtyUnits` y de `QtyWeight` de los lotes es igual a `QtyReceived` y `WeightReceived` de
 la posición. Si no cuadra, hay mercancía sin asignar a ningún lote.
 
@@ -62,7 +62,7 @@ la posición. Si no cuadra, hay mercancía sin asignar a ningún lote.
 | `calculateBatchCode` | on modify, create de lote | `AAAAMMDD` + secuencial del día |
 | `calculateExpiryDate` | on modify, create/update de fecha de producción | `ProductionDate + ShelfLifeDays` |
 | `calculateDeviation` | on modify, create/update de cantidades | Desviación en unidades, en kg y en % |
-| `calculateHeaderTotals` | on modify sobre posición y lote | Totales de cabecera en las dos unidades |
+| `calculateHeaderTotals` | on save, create/update de posición | Totales de cabecera en las dos unidades |
 
 Ninguno de estos campos se teclea. Un campo calculado que además es editable es un campo que va a
 estar mal tarde o temprano.
@@ -79,7 +79,7 @@ estar mal tarde o temprano.
 | `releaseBatch` | Lote | Devuelve el lote a `1` Libre |
 
 `acceptDeviation` es la regularización. No corrige el peso: deja constancia de que alguien con
-criterio decidió aceptar la diferencia y por qué motivo. Esa distinción importa — sobrescribir el
+criterio decidió aceptar la diferencia y por qué motivo. Esa distinción importa: sobrescribir el
 peso recibido borraría la evidencia de la reclamación.
 
 ---

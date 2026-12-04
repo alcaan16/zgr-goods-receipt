@@ -14,7 +14,7 @@ Fuera del árbol, cuatro vistas de reutilización sobre maestros y catálogos si
 
 ---
 
-## Entrada de mercancía — `zgr_receipt` / `ZR_GRReceiptTP`
+## Entrada de mercancía: `zgr_receipt` / `ZR_GRReceiptTP`
 
 | Campo | Por qué está |
 |---|---|
@@ -31,7 +31,7 @@ Fuera del árbol, cuatro vistas de reutilización sobre maestros y catálogos si
 > Las dos parejas de total no son redundancia. En producto fresco, unidades y kilos son dos
 > magnitudes independientes y ambas se reclaman por separado a un proveedor.
 
-## Posición — `zgr_rec_item` / `ZR_GRItemTP`
+## Posición: `zgr_rec_item` / `ZR_GRItemTP`
 
 | Campo | Por qué está |
 |---|---|
@@ -46,7 +46,7 @@ Fuera del árbol, cuatro vistas de reutilización sobre maestros y catálogos si
 > Guardar esperado y recibido por separado, en vez de solo la diferencia, es lo que permite
 > reconstruir después qué pasó. La diferencia es un dato derivado; los dos originales, no.
 
-## Lote — `zgr_batch` / `ZR_GRBatchTP`
+## Lote: `zgr_batch` / `ZR_GRBatchTP`
 
 | Campo | Por qué está |
 |---|---|
