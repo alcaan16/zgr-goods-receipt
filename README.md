@@ -1,4 +1,4 @@
-#### Parte de un portfolio de tres proyectos sobre el mismo hilo funcional: recepción → lote → FEFO → alerta de caducidad. Ver el conjunto en [alcaan16.es](https://alcaan16.es/)
+#### Parte de un portfolio de cuatro proyectos sobre el mismo hilo funcional: recepción → lote → FEFO → alerta de caducidad, con su interfaz Fiori. Ver el conjunto en [alcaan16.es](https://alcaan16.es/)
 ---
 
 # Entrada de mercancía con gestión de lote y doble unidad de medida
@@ -133,13 +133,17 @@ mantenido fuera del framework.
 
 ## 5. Qué NO está implementado
 
-- **No hay app Fiori propia.** La interfaz de las capturas es la *preview* que genera el service
-  binding a partir de las anotaciones de UI.
+- **La app Fiori está en otro repositorio**, [fiori-goods-receipt](https://github.com/alcaan16/fiori-goods-receipt),
+  y hoy se ejecuta contra una réplica local de este servicio. Los cambios que necesita aquí (textos
+  de estado, etiquetas y side effects) están escritos en su carpeta `p1-rap/`, sin activar: no hay
+  sistema SAP disponible para hacerlo. La interfaz de las capturas es la *preview* que genera el
+  service binding a partir de las anotaciones de UI.
 - **No hay integración con S/4HANA.** Los maestros de material y proveedor son tablas propias
   simplificadas, con los campos que las reglas necesitan.
 - **No hay control de autorizaciones (DCL).** Los manejadores existen y conceden todos los permisos
   de forma explícita, pero no hay roles ni restricciones modeladas. Decisión de alcance.
-- **Los estados se muestran como código numérico** (`1`, `2`, `3`) en lugar de texto.
+- **Los estados se muestran como código numérico** (`1`, `2`, `3`) en lugar de texto. La solución,
+  con elementos virtuales, está en `fiori-goods-receipt/p1-rap`, pendiente de activar.
 - **Los mensajes de validación no son traducibles** y se truncan en torno a 50 caracteres.
 - **Numeración de entradas y lotes no es segura frente a concurrencia**: en producción iría contra
   un objeto de rango de números.
